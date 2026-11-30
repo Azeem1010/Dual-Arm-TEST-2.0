@@ -105,10 +105,10 @@ class Validation(unittest.TestCase):
         doc['gripper']['backend'] = 'gazebo'
         self.assert_refused(doc, 'does not allow gripper backend gazebo')
 
-    def test_hardware_refuses_auto_confirm(self):
+    def test_hardware_allows_auto_confirm(self):
         doc = filled_hardware_doc()
         doc['gripper']['auto_confirm'] = True
-        self.assert_refused(doc, 'auto_confirm is simulation only')
+        self.assertTrue(task_config.validate(doc)['gripper']['auto_confirm'])
 
     def test_prototype_document_is_accepted(self):
         self.assertEqual(task_config.validate(prototype_doc())['mode'], 'prototype')

@@ -2,7 +2,13 @@
 
 Current status by work package is in MODIFICATION_PLAN.md section 6. Each section below records one result at the time it was made, so later sections supersede what older ones list as not run.
 
-## Latest result: first field runs with firmware v19, arm1 bus errors stop every run (2026-11-26, Orin, prototype)
+## Latest result: suction confirmation removed, hardware mode auto-confirms (2026-11-30, no hardware)
+
+- HMI (aac8317): the suction OK / failed buttons are gone from the control panel. The Gazebo view section is hidden when no Gazebo view exists. HMI tests: 323 passed.
+- **Safety check relaxed by user decision (2026-11-30):** `AUTO_CONFIRM_MODES` now includes `hardware`, and `config/hardware/coordinator.yaml` has `gripper.auto_confirm: true`. Reason: without the buttons nobody can confirm a suction step, and each step would time out. Effect: the ESP32 only echoes commands, so in hardware mode a failed pick is no longer caught; the arm carries on as if the cap were held. Tests that expected hardware to refuse auto_confirm now expect it to be accepted. Coordinator tests: 508 passed.
+- NOT_RUN: hardware mode itself (still disabled until calibration) and any on-site run of the changed HMI.
+
+## Earlier result: first field runs with firmware v19, arm1 bus errors stop every run (2026-11-26, Orin, prototype)
 
 Details: [evidence/field_20261126/README.md](evidence/field_20261126/README.md).
 

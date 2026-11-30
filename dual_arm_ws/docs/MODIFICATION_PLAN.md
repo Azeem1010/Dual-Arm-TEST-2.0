@@ -115,6 +115,8 @@
 
 **處理衝突：** C21。**完成條件：** 單元測試涵蓋逾時、錯誤回覆、實機拒絕 auto_confirm。
 
+> 2026-11-30 使用者決定放寬：操作介面已移除吸盤確認按鈕，hardware 模式改為允許並預設 `auto_confirm: true`。代價是 ESP32 只回傳收到指令，吸空也不會被發現。測試改為檢查 hardware 接受 auto_confirm。
+
 ### WP5 Coordinator 節點
 
 建立 `coordinator_node.py`：`/dual_arm/start|cancel|confirm|recover`、`/dual_arm/status`（transient local）、`/handoff/b_state`、`/dual_arm/permit`、背景工作執行緒、watchdog、啟動一致性檢查。新增 `demo_pick_place.launch.py`。

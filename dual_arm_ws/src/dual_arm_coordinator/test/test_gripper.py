@@ -455,9 +455,10 @@ class Factory(unittest.TestCase):
             create_gripper(None, doc, self.guard, **kwargs)
         self.assertIn(text, str(caught.exception))
 
-    def test_hardware_refuses_auto_confirm(self):
-        self.assert_refused(config('hardware', 'manual_token', True), 'simulation only',
-                            gate=TokenGate(1.0), announce=print)
+    def test_hardware_allows_auto_confirm(self):
+        backend = create_gripper(None, config('hardware', 'manual_token', True), self.guard,
+                                 gate=TokenGate(1.0), announce=lambda *_: None)
+        self.assertTrue(backend._auto_confirm)
 
     def test_hardware_refuses_gazebo(self):
         self.assert_refused(config('hardware', 'gazebo'), 'simulation only', locator=lambda _: 'cap_1')
@@ -470,9 +471,6 @@ class Factory(unittest.TestCase):
 
     def test_esp32_needs_operator_confirmation(self):
         self.assert_refused(config('hardware', 'esp32'), 'token gate')
-
-    def test_esp32_refuses_auto_confirm(self):
-        self.assert_refused(config('hardware', 'esp32', True), 'simulation only', gate=TokenGate(1.0), announce=print)
 
     def test_prototype_allows_auto_confirm(self):
         backend = create_gripper(None, config('prototype', 'manual_token', True), self.guard,

@@ -45,8 +45,9 @@ _RULES = {
     'prototype': {'evidence_kind': 'prototype_estimate', 'home_source': 'calibration',
                   'backends': ('manual_token', 'esp32')},
 }
-# Suction results may be confirmed automatically only where nobody claims real accuracy.
-AUTO_CONFIRM_MODES = ('simulation', 'prototype')
+# Modes whose suction results may be confirmed automatically. Hardware was added by user decision
+# 2026-11-30: the HMI no longer has suction confirmation buttons, so nobody could confirm there.
+AUTO_CONFIRM_MODES = ('simulation', 'prototype', 'hardware')
 # Optional: C slots as taught joint positions instead of xy (prototype only, user decision 2026-11-13).
 SLOT_TEACH_KEY = 'c_slot_teach'
 SLOT_TEACH_MODES = ('prototype',)
@@ -153,7 +154,7 @@ def _check_rules(doc):
     if not isinstance(gripper['auto_confirm'], bool):
         errors.append('gripper.auto_confirm must be true or false')
     elif gripper['auto_confirm'] and doc['mode'] not in AUTO_CONFIRM_MODES:
-        errors.append('gripper.auto_confirm is simulation only (or prototype)')
+        errors.append(f'gripper.auto_confirm is not allowed in {doc["mode"]}')
     return errors
 
 

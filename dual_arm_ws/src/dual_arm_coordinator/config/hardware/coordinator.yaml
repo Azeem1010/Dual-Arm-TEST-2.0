@@ -56,10 +56,11 @@ motion:
   # Largest suction tilt that still seals on a cap, measured on site; 0 = straight down only.
   max_tool_tilt_deg: null
 gripper:
-  # The ESP32 only echoes commands, so an operator still confirms each result.
+  # The ESP32 only echoes commands, so nothing checks that a cap was really picked up. Automatic
+  # confirmation by user decision 2026-11-30 (the HMI has no confirmation buttons any more).
   backend: esp32
-  auto_confirm: false
-  # Time the operator has to confirm each suction step; the suction token lives twice as long.
+  auto_confirm: true
+  # Only used if auto_confirm is set back to false: time to confirm each step (token lives twice as long).
   reply_timeout_s: 60.0
   esp32_echo_timeout_s: 2.0     # E0 2026-11-13: longest echo 563 ms (release)
   vacuum_settle_s: 2.0          # E0 2026-11-13: arm1 cap held ~1 s after grasp (on-site estimate), x2 margin
