@@ -214,9 +214,16 @@ def test_gazebo_view_opens_and_returns(app):
     window.close()
 
 
-def test_gazebo_button_is_disabled_with_a_reason_when_unavailable(app):
+def test_gazebo_section_is_hidden_when_unavailable(app):
     window = open_window(app, 'hw_read_only', (1920, 1080))
-    assert not window.control.gazebo.isEnabled() and window.control.gazebo_reason.text()
+    assert not window.control.gazebo.isEnabled()
+    assert not window.control.display_section.isVisible() and not window.control.display_row.isVisible()
+    window.close()
+
+
+def test_control_panel_has_no_suction_confirmation(app):
+    window = open_window(app, 'suction', (1920, 1080))
+    assert Action.SUCTION_OK not in window.control.rows and Action.SUCTION_FAILED not in window.control.rows
     window.close()
 
 

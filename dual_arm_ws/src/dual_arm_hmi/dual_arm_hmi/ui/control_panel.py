@@ -87,7 +87,6 @@ class ControlPanel(Panel):
         self.rows = {}
         self._build_system(content)
         self._build_task(content)
-        self._build_suction(content)
         self._build_display(content)
         self._build_scenarios(content, scenarios)
         self.body.addStretch(1)
@@ -139,19 +138,13 @@ class ControlPanel(Panel):
         self._add_row(Action.GO_HOME, 'primary', parent)
         self._add_row(Action.RECOVER, 'primary', parent)
 
-    def _build_suction(self, parent):
-        self.suction_section = QLabel('吸盤確認', parent)
-        self.suction_section.setProperty('section', True)
-        self.body.addWidget(self.suction_section)
-        self.suction_text = QLabel('', parent)
-        self.suction_text.setWordWrap(True)
-        self.body.addWidget(self.suction_text)
-        self._add_row(Action.SUCTION_OK, 'start', parent, takes_focus=False)
-        self._add_row(Action.SUCTION_FAILED, 'danger', parent, takes_focus=False)
-
     def _build_display(self, parent):
-        self._section('顯示', parent)
+        # Shown only while a Gazebo view exists, so hardware modes carry no simulation wording.
+        self.display_section = QLabel('顯示', parent)
+        self.display_section.setProperty('section', True)
+        self.body.addWidget(self.display_section)
         row = QWidget(parent)
+        self.display_row = row
         layout = QHBoxLayout(row)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
@@ -170,6 +163,8 @@ class ControlPanel(Panel):
         self.gazebo.setEnabled(available or showing)
         self.gazebo.setText('返回相機' if showing else 'Gazebo 視角')
         self.gazebo_reason.setText('' if available or showing else '此模式沒有 Gazebo 影像')
+        self.display_section.setVisible(available or showing)
+        self.display_row.setVisible(available or showing)
 
     def _build_scenarios(self, parent, scenarios):
         if not scenarios:
@@ -191,11 +186,6 @@ class ControlPanel(Panel):
         for action, row in self.rows.items():
             row.apply(actions[action])
         self._update_stop(snapshot, actions[Action.STOP])
-        suction_visible = actions[Action.SUCTION_OK].visible
-        self.suction_section.setVisible(suction_visible)
-        self.suction_text.setVisible(suction_visible)
-        waiting = snapshot.task.suction_step if snapshot.task and snapshot.task.suction_token else ''
-        self.suction_text.setText(f'目前步驟：{waiting}' if waiting else '')
         self._sync_mode(snapshot)
         if self.scenario is not None and self.scenario.currentData() != scenario_key:
             self.scenario.setCurrentIndex(self.scenario.findData(scenario_key))
