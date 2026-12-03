@@ -359,7 +359,7 @@ ros2 topic pub -r 5 /dual_arm/status std_msgs/msg/String "{data: '{\"active_arm\
 
 **C 格用示教關節值（2026-11-13，2026-11-18 重新示教）：** Arm 2 放置時直接到 `coordinator.yaml` 的 `c_slot_teach.raw`（C1～C7 是 11-18 重新示教，C8 維持 11-11 值，因為新值在模型中 link_2 會撞底座；都是壓著瓶蓋示教），不經 IK。第一次跑時先看 Arm 2 到格子上方是否對準，再看下壓高度。壓太深就加大 `release_lift_m`；某格偏了，扭力關閉扶到正確位置讀 raw，改該格那一行，再用 `python3 scripts/teach_to_slots.py --from-config` 檢查（不加這個選項時讀 11-11 的 CSV）。改完要重建 `dual_arm_coordinator`。
 
-**B 區用示教關節值（2026-11-15）：** Arm 1 放下、Arm 2 吸起都直接到 `coordinator.yaml` 的 `b_teach.raw`（arm1 是 11-11 H1 重做那筆，arm2 是 11-18 重新示教，都壓著瓶蓋），不經 IK。Arm 2 仍要相機看到 B 區有一個物件、且在 arm2 示教接觸點 `b_pick_tolerance_m`（10 mm）內才會動。第一次跑時兩臂各自先看到 B 區上方是否在中央，再看下壓高度。壓太深就加大 `contact_lift_m`。兩臂對不準時，扭力關閉扶到正確位置讀 raw，改 `b_teach.raw` 該臂那一行，用 `python3 scripts/teach_to_slots.py --from-config` 檢查，再重建 `dual_arm_coordinator`。
+**B 區用示教關節值（2026-11-15）：** Arm 1 放下、Arm 2 吸起都直接到 `coordinator.yaml` 的 `b_teach.raw`（arm1 是 11-11 H1 重做那筆，arm2 是 11-18 重新示教，都壓著瓶蓋），不經 IK。Arm 2 仍要相機看到 B 區有一個物件、且在 arm2 示教接觸點 `b_pick_tolerance_m`（15 mm，2026-11-26 由 10 mm 放寬）內才會動。第一次跑時兩臂各自先看到 B 區上方是否在中央，再看下壓高度。壓太深就加大 `contact_lift_m`。兩臂對不準時，扭力關閉扶到正確位置讀 raw，改 `b_teach.raw` 該臂那一行，用 `python3 scripts/teach_to_slots.py --from-config` 檢查，再重建 `dual_arm_coordinator`。
 
 **到位容差：** 示教點的接觸姿勢要求每軸差 4 count 內（`arrival_tolerance_raw`）；B 區與 C 格的上方點放寬到 6 count（`above_arrival_tolerance_raw`，2026-11-18：Arm 1 持物時肩關節下垂約 5.6 count、Arm 2 到 C7 上方差 5.3 count 而故障）。
 

@@ -56,7 +56,8 @@ zones:
   # 2026-11-17: 0.05 -> 0.01, measured from arm2's taught B point. Arm 2 always goes to that pose, so an object
   # further off than about the cup radius (9 mm) cannot be picked; refuse it instead. The camera
   # adds a few mm of its own (slot chk 3-6 mm); raise this if good placements are refused.
-  b_pick_tolerance_m: 0.01     # simulation 0.02
+  # 2026-11-26: 0.01 -> 0.015 (user decision): the object was seen 10-12 mm off in every run.
+  b_pick_tolerance_m: 0.015    # simulation 0.02
   # Field ruler measurement 2026-11-13 (env_camera_vision 6b3d5c1): slot 1 front edge 75 mm,
   # so the whole grid sits 5 mm toward the user from the simulation (y 0.050/0.015/-0.020/-0.055).
   c_slots_xy_m:
@@ -137,7 +138,9 @@ fixed_transits: true
 # (dz -0.4 mm) while the cup stayed above the cap, an error the readings cannot see (estimated
 # calibration, link play). Arm 1 aims this much below contact_z_m in zone A only; first value 3 mm.
 # 2026-11-17: 3 -> 6 mm; with 3 mm the cup still missed caps at y > 0 (log: joints at target).
-a_press_m: 0.006
+# 2026-12-03: 6 -> 8 mm (user decision, the MAX_A_PRESS_M limit): the 13:27 run picked nothing in
+# four tries at (-125.6, 30) mm, joints within 0.2 mm of the target, so no descent correction.
+a_press_m: 0.008
 # Descent correction (user decision 2026-11-17): the cup sometimes stopped short of the cap
 # and a restart helped (warm motors?). After a downward contact move, when the joint readings
 # put the tool more than tolerance_m above the target, descend again by the shortfall, at most
